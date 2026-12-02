@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Rivera – Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#101828;--mute:#5b6577;--line:#dde2ea;--accent:#2f5bff;--accent-ink:#fff;--soft:#e8edff;
+--h:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--b:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--surface:#151c2e;--ink:#eef1f8;--mute:#9aa5ba;--line:#26304a;--accent:#7c9aff;--accent-ink:#0d1220;--soft:#1c2748}}
+:root[data-theme="dark"]{--bg:#0d1220;--surface:#151c2e;--ink:#eef1f8;--mute:#9aa5ba;--line:#26304a;--accent:#7c9aff;--accent-ink:#0d1220;--soft:#1c2748}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--b);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,8vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;margin-bottom:.5rem}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0 0 1rem;max-width:62ch}
+.mute{color:var(--mute)}
+section{padding:4.5rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.4rem;border-radius:12px;font:600 1rem var(--b);text-decoration:none;border:2px solid var(--accent);cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.2rem var(--h);text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.icon{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.menu{display:none}
+@media (max-width:760px){
+ .menu{display:inline-block}
+ nav ul{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1rem}
+ nav ul.open{display:flex}
+ nav li a{display:block;padding:.85rem 0;border-bottom:1px solid var(--line)}
+}
+/* hero */
+.hero{padding:4rem 0 3rem}
+.hero .grid{display:grid;gap:3rem;grid-template-columns:1.1fr .9fr;align-items:center}
+.status{display:inline-flex;gap:.55rem;align-items:center;padding:.35rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.9rem;margin-bottom:1.4rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#20b26b;box-shadow:0 0 0 4px rgba(32,178,107,.2)}
+.hero p.lead{font-size:1.2rem;color:var(--mute);margin:1.4rem 0 2rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.win{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;box-shadow:0 24px 50px -28px rgba(16,24,40,.45)}
+.win .top{display:flex;gap:6px;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.win .top i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.win pre{margin:0;padding:1.1rem 1.1rem 1.3rem;font:500 .86rem/1.8 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:var(--ink)}
+.k{color:var(--accent)}.s{color:#c2410c}.c{color:var(--mute)}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}}
+/* projects */
+.projects{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shot{aspect-ratio:16/10;background:var(--soft);padding:1rem;display:grid;gap:.5rem;align-content:start}
+.shot b{display:block;height:10px;border-radius:5px;background:var(--accent);opacity:.85}
+.shot b:nth-child(2){width:60%;opacity:.4}
+.shot div{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.4rem}
+.shot div em{height:54px;border-radius:8px;background:var(--surface)}
+.card .body{padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{font-size:.8rem;padding:.2rem .65rem;border-radius:99px;background:var(--soft)}
+.card .body p{margin:0;color:var(--mute);font-size:.97rem}
+.links{margin-top:auto;display:flex;gap:1.2rem;font-weight:600}
+/* skills / experience */
+.skills{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:2rem}
+.skills div{padding:1.3rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skills h3{font-size:1.1rem;margin-bottom:.4rem}
+.skills p{margin:0;color:var(--mute);font-size:.95rem}
+.tl{list-style:none;margin:2rem 0 0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 2rem 1rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl .when{font-size:.9rem;color:var(--mute)}
+.tl p{margin:.3rem 0 0;color:var(--mute)}
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(1.8rem,5vw,3.5rem);display:grid;gap:2rem;grid-template-columns:1fr 1fr}
+.contact p{color:inherit;opacity:.8}
+form{display:grid;gap:.8rem}
+input,textarea{width:100%;font:400 1rem var(--b);padding:.85rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+label{font-size:.9rem;font-weight:500}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+footer{padding:2rem 0 3rem;color:var(--mute);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+/* edit mode */
+.editing [contenteditable]{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px}
+#editbar{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:.5rem}
+#editbar .btn{min-height:46px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90%}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top"><span>&lt;</span>alex.dev<span>/&gt;</span></a>
+  <nav aria-label="Main">
+   <ul id="links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button class="icon" id="theme" aria-label="Toggle dark mode">◐</button></li>
+   </ul>
+  </nav>
+  <button class="icon menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap grid">
+  <div>
+   <span class="status"><i></i><span data-edit>Available for freelance work</span></span>
+   <h1 data-edit>I build fast, accessible websites that people enjoy using.</h1>
+   <p class="lead" data-edit>Hi, I’m Alex Rivera, a front-end focused web developer. I design and build marketing sites, web apps and e-commerce stores for small teams and startups.</p>
+   <div class="cta">
+    <a class="btn" href="#work">See my work</a>
+    <a class="btn ghost" href="#contact">Hire me</a>
+   </div>
+  </div>
+  <div class="win" aria-hidden="true">
+   <div class="top"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> alex = {
+  role: <span class="s">"Web developer"</span>,
+  stack: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"TypeScript"</span>,
+          <span class="s">"React"</span>, <span class="s">"Node"</span>],
+  focus: <span class="s">"speed + accessibility"</span>,
+  location: <span class="s">"Remote"</span>,
+  coffee: <span class="k">true</span>
+};</pre>
+  </div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <h2 data-edit>Selected work</h2>
+  <p class="mute" data-edit>A few recent projects. Replace these with your own: click “Edit page” to change any text.</p>
+  <div class="projects">
+   <article class="card">
+    <div class="shot" aria-hidden="true"><b></b><b></b><div><em></em><em></em><em></em></div></div>
+    <div class="body">
+     <h3 data-edit>Bloom Florist store</h3>
+     <p data-edit>E-commerce site with same-day delivery checkout. Load time cut from 5.2s to 1.4s.</p>
+     <ul class="tags"><li data-edit>Shopify</li><li data-edit>Liquid</li><li data-edit>JavaScript</li></ul>
+     <div class="links"><a href="#" data-edit>Live site</a><a href="#" data-edit>Case study</a></div>
+    </div>
+   </article>
+   <article class="card">
+    <div class="shot" aria-hidden="true"><b></b><b></b><div><em></em><em></em><em></em></div></div>
+    <div class="body">
+     <h3 data-edit>TaskFlow dashboard</h3>
+     <p data-edit>Team project tracker with drag-and-drop boards, live updates and role-based access.</p>
+     <ul class="tags"><li data-edit>React</li><li data-edit>TypeScript</li><li data-edit>Firebase</li></ul>
+     <div class="links"><a href="#" data-edit>Live site</a><a href="#" data-edit>GitHub</a></div>
+    </div>
+   </article>
+   <article class="card">
+    <div class="shot" aria-hidden="true"><b></b><b></b><div><em></em><em></em><em></em></div></div>
+    <div class="body">
+     <h3 data-edit>Northside Dental website</h3>
+     <p data-edit>Clean, mobile-first site with online booking that increased appointments by 38%.</p>
+     <ul class="tags"><li data-edit>HTML</li><li data-edit>CSS</li><li data-edit>Node.js</li></ul>
+     <div class="links"><a href="#" data-edit>Live site</a><a href="#" data-edit>Case study</a></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="wrap">
+  <h2 data-edit>What I work with</h2>
+  <div class="skills">
+   <div><h3 data-edit>Front end</h3><p data-edit>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind</p></div>
+   <div><h3 data-edit>Back end</h3><p data-edit>Node.js, Express, REST APIs, PostgreSQL, MongoDB</p></div>
+   <div><h3 data-edit>Tools</h3><p data-edit>Git, GitHub Actions, Figma, Vite, Vercel, Netlify</p></div>
+   <div><h3 data-edit>Quality</h3><p data-edit>Accessibility (WCAG), Core Web Vitals, SEO, testing</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="wrap">
+  <h2 data-edit>Experience</h2>
+  <ul class="tl">
+   <li><h3 data-edit>Freelance web developer</h3><div class="when" data-edit>2022 – Present</div><p data-edit>Built 20+ sites and apps for clients in retail, health and education.</p></li>
+   <li><h3 data-edit>Front-end developer, Brightline Studio</h3><div class="when" data-edit>2019 – 2022</div><p data-edit>Led the move to a shared component library used across 8 products.</p></li>
+   <li><h3 data-edit>BSc Computer Science</h3><div class="when" data-edit>2015 – 2019</div><p data-edit>Graduated with honors. Focus on human-computer interaction.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap contact">
+  <div>
+   <h2 data-edit>Let’s build something</h2>
+   <p data-edit>Have a project in mind? Tell me what you need and I’ll reply within two working days.</p>
+   <p><a id="mail" href="mailto:hello@example.com" data-edit>hello@example.com</a></p>
+  </div>
+  <form id="form">
+   <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
+   <div><label for="e">Email</label><input id="e" type="email" required autocomplete="email"></div>
+   <div><label for="m">Project details</label><textarea id="m" required></textarea></div>
+   <button class="btn" type="submit">Send message</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-edit>© 2026 Alex Rivera</span><span><a href="#" data-edit>GitHub</a> · <a href="#" data-edit>LinkedIn</a> · <a href="#top">Back to top</a></span></div></footer>
+
+<div id="editbar">
+ <button class="btn ghost" id="reset" hidden style="background:var(--surface)">Reset</button>
+ <button class="btn" id="edit">Edit page</button>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+ var root=document.documentElement,$=function(s){return document.querySelector(s)};
+ var toast=function(t){var e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)};
+ // menu
+ var menu=$('#menu'),ul=$('#links');
+ menu.onclick=function(){var o=ul.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+ ul.addEventListener('click',function(e){if(e.target.tagName==='A'){ul.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+ // theme
+ var dark=matchMedia('(prefers-color-scheme:dark)').matches;
+ $('#theme').onclick=function(){dark=!dark;root.setAttribute('data-theme',dark?'dark':'light')};
+ // editing + saving
+ var els=[].slice.call(document.querySelectorAll('[data-edit]')),KEY='portfolio-v1',editing=false;
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(els.map(function(e){return e.innerHTML})))}catch(x){}}
+ try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.length===els.length){els.forEach(function(e,i){e.innerHTML=s[i]});$('#reset').hidden=false}}catch(x){}
+ $('#edit').onclick=function(){
+  editing=!editing;document.body.classList.toggle('editing',editing);
+  els.forEach(function(e){e.contentEditable=editing});
+  $('#edit').textContent=editing?'Done':'Edit page';
+  if(editing){toast('Click any text to edit it. Links stay as #, so set real URLs in the code.')}
+  else{save();$('#reset').hidden=false;toast('Saved in this browser')}
+ };
+ $('#reset').onclick=function(){try{localStorage.removeItem(KEY)}catch(x){}location.reload()};
+ // contact form opens the visitor’s email app
+ $('#form').onsubmit=function(ev){ev.preventDefault();
+  var to=$('#mail').textContent.trim();
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('Project enquiry from '+$('#n').value)+'&body='+encodeURIComponent($('#m').value+'\n\n'+$('#e').value);
+ };
+ document.addEventListener('click',function(e){if(editing&&e.target.closest('a[data-edit]'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>
